@@ -10,15 +10,15 @@ Ouvrez **Workflows ITSM** dans GLPI. **Mes workflows** donne accès aux workflow
 
 ## 2. Régler le déclencheur
 
-Sélectionnez le bloc **Déclencheur**, puis **Paramétrer le déclencheur**. Dans **1 Définir le processus**, choisissez **Ticket**, l’entité de recette et la portée souhaitée pour les sous-entités. Dans **2 Quand démarrer ?**, choisissez **Manuel** pour maîtriser le premier essai. Dans **3 Planifier les occurrences**, laissez **Pas de planification**. Enregistrez le brouillon.
+Sélectionnez le bloc **Déclencheur**, puis **Paramétrer le déclencheur**. Dans **1 Définir le processus**, choisissez **Ticket**, l’entité de recette et la portée souhaitée pour les sous-entités. Dans **2 Quand démarrer ?**, choisissez **Manuel** pour maîtriser le premier essai. Dans **3 Planifier les occurrences**, laissez **Pas de planification**.
 
 ![Les trois rubriques du paramétrage](https://raw.githubusercontent.com/UXLINE/uxworkflowitsm/main/docs/images/parametres.png)
 
 ## 3. Dessiner les deux parcours
 
 1. Depuis la palette, glissez une **Condition** et deux blocs **Action** sur le schéma. Vous pouvez déplacer un bloc après l’avoir déposé.
-2. Sélectionnez la condition. Donnez-lui le nom *Ticket de type incident ?* et configurez le critère **Type de ticket** égal à **Incident**.
-3. Nommez les actions *Suivi OUI* et *Suivi NON*. Sur chacune, configurez l’ajout d’un suivi au ticket. Saisissez respectivement *Recette OUI* et *Recette NON*. Si vous créez des suivis privés, utilisez un profil autorisé à les lire pendant la recette.
+2. Sélectionnez la condition. Donnez-lui le nom *Ticket de type incident ?* et choisissez **Comparaison de champ (générique)**. Réglez **Champ observé** sur **Type**, **Opérateur** sur **=** et **Valeur** sur **Incident**.
+3. Nommez les actions *Suivi OUI* et *Suivi NON*. Sur chacune, choisissez **Ajouter un suivi**. Dans **Contenu du suivi**, saisissez respectivement *Recette OUI* et *Recette NON*. Réglez **Suivi privé** sur **Oui** et utilisez un profil autorisé à lire ces suivis.
 4. Reliez la sortie **Suite** du déclencheur à l’entrée de la condition. Si elle pointe déjà vers **Fin du parcours**, utilisez **Délier** dans les paramètres du bloc ou remplacez sa destination.
 5. Reliez **Oui** à *Suivi OUI*, puis **Non** à *Suivi NON*. Reliez la sortie **Suite** de chaque action à **Fin du parcours**. Pour créer un lien, glissez la sortie vers l’entrée ou cliquez d’abord sur la sortie puis sur l’entrée.
 6. Cliquez sur **Enregistrer le brouillon**. Rouvrez le workflow et vérifiez les deux destinations sur le schéma.
@@ -27,7 +27,7 @@ Sélectionnez le bloc **Déclencheur**, puis **Paramétrer le déclencheur**. Da
 
 ## 4. Simuler avec deux tickets
 
-Dans l’entité de recette, créez un ticket de type **Incident** et un ticket de type **Demande**. Notez leurs identifiants. Dans le concepteur, choisissez **Vérifier et simuler**, saisissez le numéro de l’incident et cliquez sur **Vérifier le chemin**. Répétez avec la demande. L’incident doit atteindre *Suivi OUI* et la demande *Suivi NON*. La simulation permet de lire le chemin avant toute écriture sur les tickets.
+Dans l’entité de recette, créez un ticket de type **Incident** et un ticket de type **Demande**. Notez leurs identifiants. Dans le concepteur, choisissez **Vérifier et simuler**, saisissez le numéro de l’incident et cliquez sur **Vérifier le chemin**. Répétez avec la demande. L’incident doit atteindre *Suivi OUI* et la demande *Suivi NON*. L’aperçu s’arrête à la première action et laisse le ticket intact.
 
 ![Fenêtre de simulation sur un objet GLPI](https://raw.githubusercontent.com/UXLINE/uxworkflowitsm/main/docs/images/simulation.webp)
 
